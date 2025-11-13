@@ -1,0 +1,14 @@
+import express from "express";
+import dotenv from "dotenv";
+dotenv.config();
+import roomsRouter from "./routes/rooms.js";
+import bookingsRouter from "./routes/bookings.js";
+import usersRouter from "./routes/users.js";
+const app = express();
+app.use(express.json());
+app.use("/rooms", roomsRouter);
+app.use("/bookings", bookingsRouter);
+app.use("/users", usersRouter);
+app.get("/", (req, res) => res.json({ message: "Server is running!" }));
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`🚀 Server is running on http://localhost:${PORT}`));
